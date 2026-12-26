@@ -12,7 +12,7 @@ const EMAIL='youssef.momtaz.299@gmail.com';
 const WHATSAPP='201055760507';
 const BE='https://www.behance.net/gallery/';
 const PROJECTS=[
-{id:'smartvillage',films:['smartvillage-1'],wide:1,title:'Smart Village conference',client:'NARA Studios',studio:1,text:'An architectural film for the Smart Village conference centre in Sheikh Zayed, from the lake in daylight to dinner at night.',credits:[],url:'https://www.instagram.com/p/DhaUQtQgUv9/'},
+{id:'smartvillage',films:['smartvillage-1'],wide:1,title:'Smart Village conference',client:'NARA Studios',studio:1,text:'A film for the Smart Village conference centre in Sheikh Zayed. I started from the 3D locations and made the full film from them: AI scenes, characters, music and the edit.',credits:[['Role','Full film: AI scenes, characters, music, edit']],url:'https://www.instagram.com/p/DhaUQtQgUv9/'},
 {id:'avenue',films:['avenue-1'],title:'Agency services reel',client:'Avenue Advertising',text:'A motion graphics reel that introduces the agency and its services, with sculptures, 3D objects and moving type.',credits:[],url:BE+'228000513/Avenue-Advertising-Agency-Services-Reel'},
 {id:'athena',films:['athena-1','athena-2'],title:'Athena Resort',client:'Al Arabia Developments',text:'Vertical films for a resort in Hurghada, on the Red Sea.',credits:[['Edited in','Premiere Pro'],['Motion','After Effects']],url:BE+'258708521/Athena-Resort-Al-Arabia-Developments'},
 {id:'slrp',films:['slrp-1'],title:'SLRP Ramen Bar',client:'DWS Interior Design',text:'From bare site to finished ramen bar in Dubai, for the interior company behind it.',credits:[['Edited in','Premiere Pro'],['Field','Architecture, visual effects']],url:BE+'257017559/DWS-SLRP-Ramen-Bar-Dubai'},
