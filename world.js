@@ -6,7 +6,7 @@ const cv=Q('#gl');let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:false,pow
 R.autoClear=true;R.toneMapping=T.NoToneMapping;R.outputColorSpace=T.LinearSRGBColorSpace;
 /* the palette: every colour in the scene comes from here or from the sky and planet below */
 const C={night:'#040a1c',violet:'#1540e6',lime:'#2fb4f5',pink:'#0f5cff',blue:'#0a1c5e',white:'#d9e6fb',mint:'#5fd4ff',glow:'#8fe3ff'};
-const WORDS=['TALKING\nHEAD','REAL\nESTATE','MOTION','AI + 3D','DESIGN'];
+const WORDS=['TALKING\nHEAD','REAL\nESTATE','MOTION','AI + 3D','DOCUMENTARY'];
 const INTRO=['YOUSSEF','MOMTAZ','EDIT','MOTION','3D + AI'],INK=[C.glow,'#ffffff',C.mint,'#6aa8ff','#ffffff'];
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,400);
 const NOISE=`float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
