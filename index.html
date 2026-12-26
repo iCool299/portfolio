@@ -4,9 +4,11 @@
 <meta name="description" content="Youssef Momtaz, marketing specialist and video editor in Cairo."><meta name="theme-color" content="#03060f">
 <meta property="og:title" content="Youssef Momtaz, Marketing Specialist"><meta property="og:description" content="Marketing specialist and video editor in Cairo."><meta property="og:type" content="website"><meta property="og:url" content="https://icool299.github.io/portfolio/"><meta property="og:image" content="https://icool299.github.io/portfolio/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M11 3l5 6 5-6' fill='none' stroke='%238fe3ff' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='2' y='9' width='28' height='20' rx='5' fill='%231540e6'/%3E%3Crect x='5' y='12' width='17' height='14' rx='3' fill='%23040a1c'/%3E%3Ccircle cx='26' cy='16' r='1.8' fill='%238fe3ff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="font/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/start-wide.webp" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/start-tall.webp" media="(max-aspect-ratio:9999/10000)">
+<script defer src="projects.js?v=8"></script><script defer src="page.js?v=8"></script><script defer src="three.min.js"></script><script defer src="world.js?v=8"></script>
 <style>
+@font-face{font-family:Anton;src:url(font/anton.woff2) format("woff2");font-display:swap}@font-face{font-family:Inter;src:url(font/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--bg:#03060f;--ink:#eaf2ff;--mut:#9db2d8;--blue:#2a66ff;--ice:#cfe6ff;--line:#8fb4ff2e;--pad:max(5vw,20px);--e:cubic-bezier(.12,.9,.2,1)}
 *{box-sizing:border-box;min-width:0}html{background:var(--bg);scrollbar-color:#20386f #03060f}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -26,9 +28,9 @@ section{padding:12vh var(--pad)}
 .x h3{font:400 clamp(19px,3.9vh,28px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin-bottom:6px}.x ul+h3{margin-top:clamp(10px,3.4vh,34px)}.x li{display:flex;align-items:center;gap:15px;padding:clamp(4px,1.45vh,15px) 0;font-size:clamp(15px,2.5vh,17px);border-top:1px solid var(--line);line-height:1.35}.x li:first-child{border:0}.x li img{border-radius:10px;width:clamp(34px,6.4vh,50px);height:auto}.x li p{flex:1;color:var(--mut)}.x b{display:block;font-weight:650;color:#fff}.x time{color:var(--mut);font-size:15px;text-align:right;flex:0 0 auto;max-width:11em}
 #contact h2{font-size:clamp(40px,min(7.2vw,15vh),132px);max-width:6.6em}#mail{display:inline-block;margin-top:20px;font-size:clamp(18px,1.8vw,26px);text-underline-offset:.22em;text-decoration-thickness:1px}#contact .ln{margin-top:30px}
 #flat h2{font-size:36px;margin-bottom:18px}#flat div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px 14px;margin-bottom:50px}#flat button{text-align:left}#flat img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:12px;margin-bottom:9px}#flat b{font-weight:650}
-#gl,#seg,#fl,body:not(.on) #shot{display:none}body:not(.on) nav{background:#03060fe6}
+#gl,#ps,#seg,#fl,body:not(.on) #shot{display:none}body:not(.on) nav{background:#03060fe6}
 /* the 3D page: every section is one stop of the camera */
-.on{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}.on #gl{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}.on #flat{display:none}.on #fl{display:block;position:fixed;inset:0;z-index:4;background:#cfe6ff;opacity:0;pointer-events:none}
+.on{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}.on #gl{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;opacity:0}.live #gl{opacity:1;transition:opacity .45s}.on #ps{display:block;position:fixed;inset:0;background:#03060f url(img/start-wide.webp) center/cover}@media(max-aspect-ratio:9999/10000){.on #ps{background-image:url(img/start-tall.webp);background-position:center top}}.on:not([data-s=home]):not(.live) #ps{filter:brightness(.55) blur(14px);inset:-30px}[data-first=home] body:not(.live) #home{opacity:1;visibility:visible;transform:none;transition:none}[data-first=about] body:not(.live) #about{opacity:1;visibility:visible;transform:none;transition:none}[data-first=contact] body:not(.live) #contact{opacity:1;visibility:visible;transform:none;transition:none}.on #flat{display:none}.on #fl{display:block;position:fixed;inset:0;z-index:4;background:#cfe6ff;opacity:0;pointer-events:none}
 .on::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:multiply;background:linear-gradient(90deg,#0d1a42,#34487f 28%,#fff 54%)}.on[data-s=shot]::before{opacity:1}.on[data-s=home]::before{opacity:1;background:linear-gradient(0deg,#1c3170,#fff 46%)!important}.on nav{background:linear-gradient(#02060fd0,#02060f00)}.on[data-s=about]::before{opacity:1;background:#1b2b5c}.on[data-s=contact]::before{opacity:1}
 .on section{position:fixed;z-index:2;left:0;right:0;padding:0 var(--pad);pointer-events:none;opacity:0;visibility:hidden;transform:translateX(calc(var(--d,1)*70px));transition:opacity .13s,transform .13s,visibility 0s .13s}.on section.in{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .55s var(--e)}
 .on section.in :is(button,a){pointer-events:auto}
@@ -54,7 +56,9 @@ dialog{border:1px solid #8fb4ff33;padding:10px;width:min(1040px,calc(100% - 24px
 @media(max-height:560px) and (min-width:700px){#contact h2{font-size:13vh}#contact .ln{margin-top:18px}#mail{margin-top:10px}.on #contact{top:55%}}
 @media(min-width:700px){#info{padding:16px 16px 8px;gap:12px 44px}#info>div>p{margin:8px 0 14px}.tall #info{padding:min(64px,8vh) 24px 12px 32px;gap:clamp(10px,2.4vh,22px)}#cr{gap:8px}}
 </style></head><body>
-<canvas id="gl" aria-hidden="true"></canvas>
+<script>/* the finished first screen, before anything else has loaded */
+try{if(document.createElement('canvas').getContext('webgl2')){document.body.className='on';var S={'#about':'about','#contact':'contact'}[location.hash]||(location.hash.length>1?'shot':'home');document.body.dataset.s=S;document.documentElement.dataset.first=S}}catch(e){}</script>
+<div id="ps" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas>
 <nav aria-label="Main"><button data-go="0" aria-label="Home">Youssef<span> Momtaz</span></button><button data-go="1">Work</button><button data-go="6">About</button><button data-go="7">Contact</button></nav>
 <main>
 <section id="home"><h1>Youssef Momtaz</h1><p>Marketing Specialist<span>Video editor in Cairo</span></p></section>
@@ -72,5 +76,4 @@ dialog{border:1px solid #8fb4ff33;padding:10px;width:min(1040px,calc(100% - 24px
 </main>
 <div id="seg" role="group" aria-label="Type of video"></div><div id="fl"></div>
 <dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close"><svg width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 4 10 10M14 4 4 14"/></svg></button><div id="media"></div><div id="info"><div id="strip"></div><div><h2 id="dt"></h2><p id="dx"></p><p id="note">Shown without its music track.</p><div class="ln"><a id="go" class="pill" target="_blank" rel="noopener">See it on Behance</a></div></div><div id="cr"></div></div></dialog>
-<script src="projects.js"></script><script src="page.js"></script><script src="three.min.js"></script><script src="world.js"></script>
 </body></html>

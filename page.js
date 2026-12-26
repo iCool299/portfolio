@@ -1,5 +1,6 @@
 /* text, film player and buttons. The 3D world is in world.js */
 const $=i=>document.getElementById(i),by=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
+const WORDS=['TALKING\nHEAD','REAL\nESTATE','MOTION','AI + 3D','DOCUMENTARY'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const card=id=>({...by[CARDS[id].p],...CARDS[id],cover:id});
 $('flat').innerHTML=GROUPS.map(([a,,ids])=>`<h2>${a}</h2><div>${ids.map(k=>`<button data-i="${k}"><img src="img/${k}.jpg" alt="" loading="lazy"><b>${card(k).title}</b></button>`).join('')}</div>`).join('');
@@ -29,4 +30,4 @@ $('mail').hidden=$('copy').hidden=!EMAIL;$('mail').textContent=EMAIL;if(EMAIL)$(
 $('wa').hidden=!WHATSAPP;$('wa').href='https://wa.me/'+WHATSAPP.replace(/\D/g,'');
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(EMAIL)}catch{ok=0}$('copy').textContent=ok?'Email copied':'Select the address above';setTimeout(()=>$('copy').textContent='Copy email',2200)};
 /* without 3D the page is a normal scrolling page */
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>window.fly?fly(+b.dataset.go):$({0:'home',1:'flat',6:'about',7:'contact'}[b.dataset.go]).scrollIntoView({behavior:calm?'auto':'smooth'}));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>window.fly?fly(+b.dataset.go):document.body.classList.contains('on')?window.goTo=+b.dataset.go:$({0:'home',1:'flat',6:'about',7:'contact'}[b.dataset.go]).scrollIntoView({behavior:calm?'auto':'smooth'}));
