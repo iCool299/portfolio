@@ -90,7 +90,9 @@ function scatter(){seed=7;deb.length=0;const P=tall?TALL:WIDE;DM.forEach((m,j)=>
 /* camera stops */
 let W=1,H=1,tall=false,at=0,qual=Math.min(devicePixelRatio||1,1.6);
 const cur={p:V(0,0,30),q:new T.Quaternion(),f:35},m4=new T.Matrix4();
-function stop(i,close){const ha=Math.tan(35/2*Math.PI/180),as=W/H;if(i==0){const d=tall?Math.max(9/2/ha/as,18.4/2/ha):Math.max(18.2/2/ha/as,11/2/ha);return{p:V(0,tall?.35:.1,d),l:V(0,tall?-.05:-.55,0)}}
+function stop(i,close){const ha=Math.tan(35/2*Math.PI/180),as=W/H;if(i==0&&tall){/* phones: the TVs sit between the menu and the name, whatever the height */
+const T=Math.max(...TALL.map(p=>p[1]))+1.75,B=Math.min(...TALL.map(p=>p[1]))-1.75,top=54,bot=Math.min(H*.72,document.querySelector('#home h1').getBoundingClientRect().top+W*.02),d=Math.max(9/2/ha/as,(T-B)*H/(bot-top)/2/ha),px=2*d*ha/H,y=(T+B)/2-(H/2-(top+bot)/2)*px;return{p:V(0,y+.4,d),l:V(0,y,0)}}
+if(i==0){const d=Math.max(18.2/2/ha/as,11/2/ha);return{p:V(0,.1,d),l:V(0,-.55,0)}}
 if(i==6)return{p:V(AX,1,13),l:V(AX+3,-.6,-12)};
 const K=i==7?hello:null,t=tvs[i-1]||K,o=t.o.userData.b,q=t.o.rotation,n=V(0,0,1).applyEuler(q),r=V(1,0,0).applyEuler(q),up=V(0,1,0);if(close){t.o.position.copy(o);t.o.updateMatrixWorld(true);const c=t.s.getWorldPosition(V());return{p:c.clone().addScaledVector(n,1.15),l:c}}
 const d=K?(tall?Math.max(4.6/2/ha/as,8/2/ha):Math.max(5.4/2/ha,9/2/ha/as)):tall?Math.max(4.3/2/ha/as,7/2/ha):Math.max(4.5/2/ha,7.6/2/ha/as),h=d*ha;const l=o.clone();if(tall)l.addScaledVector(up,-h*(K?.42:.3));else l.addScaledVector(r,-h*as*.3);return{p:l.clone().addScaledVector(n,d).add(V(0,.12*d*.5,0)),l}}
