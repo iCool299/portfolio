@@ -9,8 +9,8 @@ const stop=()=>{const v=$('media').querySelector('video');if(v){v.pause();v.remo
 const open_=()=>{if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
 /* one project, or one card's share of it. */
 function show(p){
-  $('dt').textContent=p.title;$('dx').textContent=p.text;$('go').href=p.url;
-  $('cr').innerHTML=[['Client',p.client],...p.credits].filter(c=>!/project|Social/.test(c[1])).map(([k,v])=>`<p><span>${k}</span>${v}</p>`).join('');
+  $('dt').textContent=p.title;$('dx').textContent=p.text;$('go').href=p.url;$('go').textContent=/instagram/.test(p.url)?'See it on Instagram':'See it on Behance';
+  $('cr').innerHTML=[[p.studio?'Studio':'Client',p.client],...p.credits].filter(c=>!/project|Social/.test(c[1])).map(([k,v])=>`<p><span>${k}</span>${v}</p>`).join('');
   const F=p.films||[],m=$('media'),s=$('strip');$('dlg').classList.toggle('tall',!!F.length&&!p.wide);$('note').hidden=!p.silent;
   s.innerHTML=F.length>1?F.map((f,i)=>`<button data-f="${i}" aria-label="Film ${i+1}"><img src="thumb/${f}.jpg" alt=""></button>`).join(''):'';
   const play=i=>{stop();m.innerHTML=`<video src="video/${F[i]}.mp4" poster="thumb/${F[i]}.jpg" controls playsinline autoplay></video>`;[...s.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));m.firstChild.play?.().catch(()=>{})};

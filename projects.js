@@ -12,6 +12,8 @@ const EMAIL='youssef.momtaz.299@gmail.com';
 const WHATSAPP='201055760507';
 const BE='https://www.behance.net/gallery/';
 const PROJECTS=[
+{id:'smartvillage',films:['smartvillage-1'],wide:1,title:'Smart Village conference',client:'NARA Studios',studio:1,text:'An architectural film for the Smart Village conference centre in Sheikh Zayed, from the lake in daylight to dinner at night.',credits:[],url:'https://www.instagram.com/p/DhaUQtQgUv9/'},
+{id:'avenue',films:['avenue-1'],title:'Agency services reel',client:'Avenue Advertising',text:'A motion graphics reel that introduces the agency and its services, with sculptures, 3D objects and moving type.',credits:[],url:BE+'228000513/Avenue-Advertising-Agency-Services-Reel'},
 {id:'athena',films:['athena-1','athena-2'],title:'Athena Resort',client:'Al Arabia Developments',text:'Vertical films for a resort in Hurghada, on the Red Sea.',credits:[['Edited in','Premiere Pro'],['Motion','After Effects']],url:BE+'258708521/Athena-Resort-Al-Arabia-Developments'},
 {id:'slrp',films:['slrp-1'],title:'SLRP Ramen Bar',client:'DWS Interior Design',text:'From bare site to finished ramen bar in Dubai, for the interior company behind it.',credits:[['Edited in','Premiere Pro'],['Field','Architecture, visual effects']],url:BE+'257017559/DWS-SLRP-Ramen-Bar-Dubai'},
 {id:'big5',films:['big5-1','big5-2','big5-3'],wide:1,title:'Big 5 Construct Saudi',client:'NTT AlTawakol',text:'Films for the NTT AlTawakol stand in Riyadh: a safety story, a Solis lighting product film and a project showcase.',credits:[['Edited in','Premiere Pro'],['Images','GPT Image'],['Video generation','Kling 3'],['Voiceover','ElevenLabs']],url:BE+'255172107/NTT-AlTawakol-BIG-5-Construct-Saudi-2026-Projects'},
@@ -36,7 +38,7 @@ const CARDS={
 'mark-air':{p:'mark',films:['mark-3'],text:'Drone shots over the resort and the streets around it.'},
 'solis':{p:'big5',films:['big5-2'],title:'Solis lighting',text:'A product film for Solis lights, made for the NTT AlTawakol stand at Big 5 Construct Saudi in Riyadh.',credits:[['Edited in','Premiere Pro']]},
 'showcase':{p:'big5',films:['big5-3'],title:'NTT project showcase',text:'The buildings and sites NTT AlTawakol has worked on, shown on its stand at Big 5 Construct Saudi in Riyadh.',credits:[['Edited in','Premiere Pro']]},
-'slrp':{p:'slrp'},
+'slrp':{p:'slrp'},'avenue':{p:'avenue'},'smartvillage':{p:'smartvillage'},
 'mirdif-motion':{p:'mirdif',films:['mirdif-2'],text:'A quick cut through the details of the finished café.'},
 'big5':{p:'big5',films:['big5-1'],title:'Big 5 safety story',text:'A safety story for the NTT AlTawakol stand at Big 5 Construct Saudi in Riyadh.'},
 'monorail':{p:'monorail'},
@@ -46,7 +48,7 @@ const CARDS={
 const GROUPS=[
 ['Talking head','Presenters on camera, with captions and cutaways',['athena-talk','lavanda-talk','mark-talk','mirdif-talk','office','apartment'],'w'],
 ['Real estate','Red Sea resorts, filmed to sell',['athena-air','lavanda-air','mark-air'],'w'],
-['Motion and product','Lights, buildings and interiors, cut to move',['solis','showcase','mirdif-motion'],'w'],
-['AI and 3D','Generated shots, 3D and drawn figures',['big5','monorail','slrp','mirdif-ai','worldcup'],'w'],
+['Motion and product','Motion graphics, products and interiors',['avenue','showcase','mirdif-motion','solis'],'w'],
+['AI and 3D','Generated shots, 3D and drawn figures',['smartvillage','big5','monorail','slrp','mirdif-ai','worldcup'],'w'],
 ['Design','A poster and a social post',['ntt30','marias'],'w']
 ].map(g=>[g[0],g[1],g[2].filter(c=>!HIDE.includes(CARDS[c].p)),g[3]]);
